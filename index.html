@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DriveSchool — Aula de direção sob demanda</title>
+<meta name="description" content="Escolha o destino, um instrutor credenciado vai até você e a aula acontece no trajeto real.">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#topo"><img src="assets/logo.png" alt="" width="34" height="34">DriveSchool</a>
+  <nav aria-label="Seções">
+    <a href="#jornada">Como funciona</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#instrutores">Instrutores</a>
+  </nav>
+  <a class="btn btn-sm" href="#comecar">Começar</a>
+</header>
+
+<main id="topo">
+
+  <!-- HERO: camadas em profundidade (data-depth = quanto a camada "atrasa" na rolagem) -->
+  <section class="hero scene">
+    <div class="layer sky" data-depth="0.9"><canvas id="stars"></canvas></div>
+    <div class="layer" data-depth="0.75" data-mouse="8"><div class="moon"></div></div>
+    <svg class="layer land city-far" data-depth="0.55" data-mouse="12" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <svg class="layer land city-near" data-depth="0.38" data-mouse="20" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+    <div class="hero-copy" data-depth="0.45" data-fade>
+      <p class="eyebrow">Aulas de direção sob demanda</p>
+      <h1>O caminho<br><em>é a sala de aula.</em></h1>
+      <p class="lead">Escolha o destino. Um instrutor credenciado vai até você e a aula acontece no trânsito de verdade.</p>
+      <div class="actions">
+        <a class="btn" href="#comecar">Quero minha primeira aula</a>
+        <a class="btn btn-ghost" href="#instrutores">Sou instrutor</a>
+      </div>
+    </div>
+
+    <div class="road" aria-hidden="true">
+      <div class="road-plane"><i class="lane"></i></div>
+      <div class="road-glow"></div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO: palavras acendem com a rolagem -->
+  <section class="manifesto">
+    <p id="words">Ninguém aprende a dirigir decorando. Aprende fazendo, na rua que vai usar, com alguém ao lado que sabe exatamente quando falar.</p>
+  </section>
+
+  <!-- JORNADA: cena presa na tela, o carro percorre a rota -->
+  <section class="journey" id="jornada">
+    <div class="stage">
+      <svg class="map" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g id="mapBack"></g>
+        <g id="mapMain">
+          <path class="route-base" d="M120 690 C 260 690, 250 520, 400 510 S 560 640, 700 560 S 690 330, 840 300 S 1010 330, 1080 130"/>
+          <path class="route" id="route" d="M120 690 C 260 690, 250 520, 400 510 S 560 640, 700 560 S 690 330, 840 300 S 1010 330, 1080 130"/>
+          <g id="stops"></g>
+          <g id="car"><circle r="30" class="halo"/><path d="M16 0 L-11 -11 L-5 0 L-11 11 Z"/></g>
+        </g>
+      </svg>
+
+      <div class="journey-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do pedido ao destino</h2>
+      </div>
+
+      <ol class="steps">
+        <li><span>01</span><h3>Escolha o trajeto</h3><p>Defina onde a aula começa e termina, de carro ou de moto. O preço aparece antes de você confirmar.</p></li>
+        <li><span>02</span><h3>Um instrutor aceita</h3><p>Você vê quem vem, a avaliação e o veículo antes do encontro.</p></li>
+        <li><span>03</span><h3>Confirme o código</h3><p>A aula só começa quando o instrutor digita o código que aparece no seu celular.</p></li>
+        <li><span>04</span><h3>Dirija de verdade</h3><p>No trajeto que você escolheu, com o instrutor ao seu lado.</p></li>
+        <li><span>05</span><h3>Chegou, avaliou</h3><p>A aula é encerrada no destino, o pagamento se conclui e você avalia a experiência.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAIXA HORIZONTAL em direções opostas -->
+  <section class="marquee" aria-label="Carro ou moto, Pix ou cartão, preço antes de confirmar, sem pacote obrigatório">
+    <div data-slide="-1" aria-hidden="true">Carro ou moto <b>✦</b> Pix ou cartão <b>✦</b> Carro ou moto <b>✦</b> Pix ou cartão <b>✦</b> Carro ou moto <b>✦</b> Pix ou cartão</div>
+    <div data-slide="1" aria-hidden="true"><em>Preço antes de confirmar <b>✦</b> Sem pacote <b>✦</b> Preço antes de confirmar <b>✦</b> Sem pacote <b>✦</b> Preço antes de confirmar</em></div>
+  </section>
+
+  <section class="safety" id="seguranca">
+    <div class="watermark" data-drift="0.18" aria-hidden="true">confiança</div>
+    <header>
+      <p class="eyebrow">Segurança</p>
+      <h2>Tranquilidade nos<br><em>dois bancos.</em></h2>
+    </header>
+    <div class="cards">
+      <article data-drift="0.04"><span>I</span><h3>Código de início</h3><p>Aluno e instrutor precisam estar juntos para a aula começar.</p></article>
+      <article data-drift="0.11"><span>II</span><h3>Instrutores aprovados</h3><p>Cadastro com documentos, analisado antes da primeira aula.</p></article>
+      <article data-drift="0.07"><span>III</span><h3>Avaliações</h3><p>Cada aula pode ser avaliada, e a nota acompanha o perfil.</p></article>
+      <article data-drift="0.14"><span>IV</span><h3>Pagamento no app</h3><p>Pix ou cartão, sem dinheiro na mão e sem acerto por fora.</p></article>
+    </div>
+  </section>
+
+  <section class="instructors scene" id="instrutores">
+    <div class="rings" data-drift="-0.25" aria-hidden="true"><img src="assets/mark.png" alt=""></div>
+    <div class="panel">
+      <p class="eyebrow">Para instrutores</p>
+      <h2>Seu veículo.<br><em>Sua agenda.</em></h2>
+      <p>Receba pedidos de alunos, aceite quando quiser e acompanhe seus ganhos pelo próprio aplicativo.</p>
+      <ul>
+        <li>Você decide quando ficar disponível</li>
+        <li>Aulas imediatas e agendadas</li>
+        <li>Ganhos e saques no app</li>
+      </ul>
+      <a class="btn" href="#comecar">Quero ensinar</a>
+    </div>
+  </section>
+
+  <section class="final scene" id="comecar">
+    <div class="sun" data-drift="-0.3" aria-hidden="true"></div>
+    <svg class="hill hill-a" data-drift="-0.12" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190 C240 80 460 90 720 170 S1200 260 1440 110 V300 H0Z"/></svg>
+    <svg class="hill hill-b" data-drift="-0.05" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230 C300 150 560 290 860 220 S1260 140 1440 210 V300 H0Z"/></svg>
+    <div class="final-copy">
+      <img src="assets/logo.png" alt="" width="84" height="84">
+      <h2>Sua vez de<br><em>pegar o volante.</em></h2>
+      <p>O DriveSchool está chegando ao Google Play.</p>
+      <span class="btn btn-dark" aria-disabled="true">Em breve no Google Play</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand"><img src="assets/logo.png" alt="" width="26" height="26">DriveSchool</span>
+  <span>© 2026 DriveSchool. Aulas de direção sob demanda.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
